@@ -1,0 +1,184 @@
+@font-face {
+  font-family: Archivo;
+  src: url(archivo.woff2) format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
+/* Every colour leans toward the same red, so the greys match it. */
+:root {
+  --page: oklch(0.985 0.003 27);
+  --ink: oklch(0.23 0.014 27);
+  --soft: oklch(0.47 0.014 27);
+  --line: oklch(0.23 0.014 27 / 0.14);
+  --red: oklch(0.52 0.2 27);
+  --edge: max(1.5rem, env(safe-area-inset-left), calc((100vw - 70rem) / 2));
+  --round: 1.25rem;
+}
+
+/* Smooth page changes: the photo you click grows into the next page. */
+@view-transition { navigation: auto; }
+::view-transition-group(*) {
+  animation-duration: 0.5s;
+  animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1);
+}
+
+* { box-sizing: border-box; }
+html { overflow-x: clip; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 400 1.125rem/1.6 Archivo, Arial, sans-serif;
+}
+h1, h2, p, ul, figure { margin: 0; }
+h1, h2 { font-weight: 620; font-stretch: 108%; line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance; }
+p, li { text-wrap: pretty; }
+img { display: block; width: 100%; height: auto; background-size: cover; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.25em; text-decoration-color: color-mix(in oklch, currentColor 40%, transparent); }
+a:hover { text-decoration-color: currentColor; }
+a:focus-visible { outline: 3px solid var(--red); outline-offset: 5px; border-radius: 4px; }
+
+/* Opening photo */
+.hero {
+  position: relative;
+  height: 100svh;
+  min-height: 34rem;
+  display: flex;
+  align-items: flex-end;
+  color: white;
+}
+.hero-photo { position: absolute; inset: 0; overflow: hidden; background: var(--ink); }
+.hero-photo img { height: 100%; object-fit: cover; object-position: 50% 100%; }
+/* Many small steps, so the fade has no visible edge. */
+.hero-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top in oklch,
+    oklch(0.17 0.014 27 / 0.94) 0%,
+    oklch(0.17 0.014 27 / 0.88) 14%,
+    oklch(0.17 0.014 27 / 0.72) 28%,
+    oklch(0.17 0.014 27 / 0.46) 42%,
+    oklch(0.17 0.014 27 / 0.2) 56%,
+    oklch(0.17 0.014 27 / 0.06) 68%,
+    oklch(0.17 0.014 27 / 0) 80%);
+}
+.hero-text { position: relative; width: 100%; padding: 0 var(--edge) calc(clamp(2rem, 5svh, 3.5rem) + env(safe-area-inset-bottom)); }
+.hero h1 { font-size: clamp(3rem, 8vw, 7.5rem); font-stretch: 116%; line-height: 0.95; letter-spacing: -0.035em; margin-left: -0.04em; }
+.hero p { margin-top: 1.25rem; max-width: 34rem; font-size: clamp(1.125rem, 1.6vw, 1.375rem); line-height: 1.45; }
+.links { display: flex; flex-wrap: wrap; gap: 0 1.75rem; margin: 0.75rem 0 -0.625rem; padding: 0; list-style: none; }
+.links a { display: inline-block; padding: 0.625rem 0; font-weight: 560; }
+
+/* The photo settles into a rounded frame as you scroll. Follows your finger both ways. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .hero-photo {
+      animation: settle linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 70%;
+    }
+    .hero-photo img {
+      animation: drift linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+  }
+}
+@keyframes settle {
+  from { clip-path: inset(0 0 0 0 round 0); }
+  to { clip-path: inset(0 1rem 0 1rem round 2rem); }
+}
+@keyframes drift { to { transform: translateY(8%) scale(1.06); } }
+
+/* Two lines everything hangs from: the left edge and the middle. */
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem 3rem;
+  padding: 0 var(--edge);
+}
+.row > :last-child { max-width: 34rem; }
+.row h2 { font-size: clamp(1.75rem, 3.1vw, 2.625rem); max-width: 15em; }
+.row p + p, .row p + ul, .row ul + p { margin-top: 1.1em; }
+.intro { padding-block: clamp(4rem, 10vw, 7.5rem); }
+.row.intro p { margin-top: 0; font-size: clamp(1.25rem, 1.9vw, 1.5rem); line-height: 1.45; }
+.row.intro .note { color: var(--soft); font-size: 1rem; max-width: 22rem; }
+.keep { white-space: nowrap; }
+
+.work { padding-bottom: clamp(5rem, 11vw, 8.5rem); }
+.frame { display: block; margin: 0 var(--edge) 2rem; overflow: hidden; border-radius: var(--round); box-shadow: 0 0 0 1px var(--line); }
+.frame img { transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.1, 1); }
+.frame.wide img { aspect-ratio: 16 / 9; object-fit: cover; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  a.frame:hover img { transform: scale(1.02); }
+}
+@supports (corner-shape: squircle) {
+  .frame, .face { corner-shape: squircle; --round: 2.25rem; }
+}
+.more { display: inline-block; padding: 0.5rem 0; font-weight: 560; color: var(--red); }
+
+.contact { padding-block: clamp(3.5rem, 8vw, 6rem); border-top: 1px solid var(--line); align-items: end; }
+.face { width: min(100%, 15rem); border-radius: var(--round); }
+.contact .links { margin-top: 1rem; }
+
+/* The complaint trail on the Tracer page */
+.aside { color: var(--soft); margin-top: 0.75rem; max-width: 24rem; }
+.trail { list-style: none; margin: 0; padding: 0; }
+.trail li { position: relative; padding-left: 1.75rem; }
+.trail li::before { content: ""; position: absolute; left: 0; top: 1.3rem; width: 0.75rem; height: 0.75rem; border-radius: 50%; background: var(--red); }
+.trail li.unclear::before { background: oklch(0.76 0.15 75); }
+.trail li:not(:last-child)::after { content: ""; position: absolute; left: calc(0.375rem - 0.5px); top: 2.3rem; bottom: -1.05rem; width: 1px; background: var(--line); }
+.trail summary { display: flex; flex-wrap: wrap; gap: 0 0.75rem; align-items: baseline; padding: 0.7rem 0; cursor: pointer; list-style: none; }
+.trail summary::-webkit-details-marker { display: none; }
+.trail summary:hover b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
+.trail summary:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; border-radius: 4px; }
+.trail b { font-weight: 620; }
+.trail span, .trail em { font-size: 1rem; font-style: normal; color: var(--soft); }
+.trail em { margin-left: auto; }
+.trail summary::after { content: "+"; width: 0.75rem; text-align: center; color: var(--soft); }
+.trail details[open] summary::after { content: "\2013"; }
+.trail .break em { color: var(--red); font-weight: 560; }
+.trail p { padding-bottom: 0.9rem; }
+.trail + p { margin-top: 0.75rem; }
+
+/* Story pages */
+.top { padding: calc(1.5rem + env(safe-area-inset-top)) var(--edge) 1.5rem; }
+.top a { display: inline-block; padding: 0.625rem 0; font-weight: 560; text-decoration: none; }
+.top a:hover { text-decoration: underline; }
+.title { padding: clamp(2rem, 6vw, 4.5rem) var(--edge) clamp(2rem, 5vw, 3.5rem); }
+.title .links { margin-top: 1.25rem; }
+.title h1 { font-size: clamp(2.375rem, 6vw, 5rem); max-width: 13em; }
+.part { padding-block: clamp(1.75rem, 4vw, 3rem); }
+.part h2 { font-size: clamp(1.375rem, 2.1vw, 1.75rem); }
+.part ul:not(.links) { padding-left: 1.1em; }
+.part ul:not(.links) li + li { margin-top: 0.5em; }
+.part li::marker { color: var(--red); }
+.story { padding-bottom: clamp(3rem, 7vw, 5rem); }
+.story .frame { margin-block: 0 clamp(2rem, 5vw, 3.5rem); }
+.story .part + .frame { margin-top: clamp(1.5rem, 4vw, 3rem); }
+
+@media (max-width: 46rem) {
+  .row { grid-template-columns: 1fr; }
+  /* The photo is about as tall as the screen is wide, so the pointing hand fits. */
+  .hero { display: block; height: auto; min-height: 0; padding-top: 94vw; }
+  .hero-photo img { height: 106vw; object-position: 100% 50%; }
+  .hero-photo::after {
+    background: linear-gradient(to bottom in oklch,
+      oklch(0.17 0.014 27 / 0) 52vw,
+      oklch(0.17 0.014 27 / 0.08) 62vw,
+      oklch(0.17 0.014 27 / 0.28) 72vw,
+      oklch(0.17 0.014 27 / 0.58) 82vw,
+      oklch(0.17 0.014 27 / 0.86) 92vw,
+      oklch(0.17 0.014 27) 102vw);
+  }
+  .frame { margin-inline: 1rem; }
+  .frame.wide img { aspect-ratio: 4 / 3; }
+  .row.intro .note { order: 2; }
+  .trail summary { display: grid; grid-template-columns: 1fr auto; }
+  .trail b, .trail span, .trail em { grid-column: 1; margin: 0; }
+  .trail summary::after { grid-area: 1 / 2; }
+  .contact { align-items: start; }
+  .face { width: 9rem; }
+}

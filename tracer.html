@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tracer, by Zayan Gillani</title>
+  <meta name="description" content="A hackathon project that checks if a company's paperwork matches its records.">
+  <meta property="og:title" content="Tracer, by Zayan Gillani">
+  <meta property="og:description" content="A hackathon project that checks if a company's paperwork matches its records.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://zayan-cloud.github.io/tracer.html">
+  <meta property="og:image" content="https://zayan-cloud.github.io/preview.jpg">
+  <meta property="og:image:alt" content="Zayan pointing across the field during a robotics match">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23c4161c'/%3E%3Cpath d='M9 9h14v3.2L13.6 20H23v3H9v-3.2L18.4 12H9z' fill='white'/%3E%3C/svg%3E">
+  <link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="top"><a href="index.html">Back to home</a></nav>
+<main class="story">
+  <header class="title"><h1>Tracer checks if a company's paperwork matches its records</h1>
+    <ul class="links"><li><a class="more" href="https://kdubflow.tech">Try Tracer</a></li><li><a class="more" href="https://github.com/zayan-cloud/tracer">Read the code</a></li></ul></header>
+  <div class="frame"><picture><source media="(max-width: 46rem)" srcset="tracer-phone.jpg" width="1000" height="994"><img src="tracer.jpg" width="1225" height="646" alt="Tracer following a customer complaint from record to record and flagging problems" style="background-image:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAALABQDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDrBGNzMCQSecHrT8berH8TTe9OwDgEUALn0NFGAOAMCigD/9k=);view-transition-name:tracer"></picture></div>
+  <section class="row part">
+    <h2>The job</h2>
+    <div><p>Three of us entered all four tracks at K-Dub Hacks, a 48-hour hackathon. I led one of them and built Tracer for it, to help a small manufacturer get ready for an ISO 9001 audit. My teammates tested it.</p></div>
+  </section>
+  <section class="row part">
+    <h2>The hardest part was making it different</h2>
+    <div><p>A checklist was the obvious idea, so we tried this instead:</p><ul><li>It doesn&rsquo;t take a document&rsquo;s word for it. It looks for the record behind each claim.</li><li>It follows a customer complaint from record to record, like an auditor would, and shows where the trail breaks.</li><li>If a tool was overdue for calibration, it shows the jobs that could be affected.</li><li>Nothing counts until a person approves it.</li></ul></div>
+  </section>
+  <section class="row part">
+    <div><h2>Follow one complaint</h2><p class="aside">The company is made up, but this is what Tracer found in its files. Open each step.</p></div>
+    <div>
+      <ol class="trail">
+        <li class=""><details name="trail"><summary><b>Complaint</b> <span>July 9</span> <em>Problem</em></summary><p>A customer finds powder coat flaking off their parts. They&rsquo;ve rejected 37 so far, and the tape test failed.</p></details></li>
+        <li class=""><details name="trail"><summary><b>Problem report</b> <span>July 10</span> <em>Problem</em></summary><p>It was opened the next day. After 141 days it&rsquo;s still open, marked &ldquo;Pending&rdquo;.</p></details></li>
+        <li class="unclear"><details name="trail"><summary><b>Job sheet</b> <span>June 15 to 29</span> <em>Unclear</em></summary><p>The parts were coated on June 19. Beside that step, someone wrote &ldquo;oven 185?&rdquo;</p></details></li>
+        <li class="break"><details name="trail" open><summary><b>Oven log</b> <span>June 19</span> <em>The trail breaks here</em></summary><p>There&rsquo;s no entry for June 19, because the log only starts on June 22. Two later loads ran at 186 and 184 when the oven was set to 200.</p></details></li>
+        <li class=""><details name="trail"><summary><b>Sensor check</b> <span>due December 31, 2025</span> <em>Problem</em></summary><p>The sensor that reads the oven&rsquo;s temperature was overdue for its check when the parts were coated, so its readings can&rsquo;t be trusted.</p></details></li>
+        <li class=""><details name="trail"><summary><b>Investigation</b> <span>July 15</span> <em>Problem</em></summary><p>It looked at early July, but the parts were made in mid-June. It checked the wrong dates and never recorded a cause.</p></details></li>
+        <li class=""><details name="trail"><summary><b>Shift notes</b> <span>September 14</span> <em>Problem</em></summary><p>The oven seems to be running cold again. Nobody opened a report, so anything coated since could be affected.</p></details></li>
+      </ol>
+      <p><a class="more" href="https://kdubflow.tech/trails/TRAIL-CC-26-007">See the full trail in Tracer</a></p>
+    </div>
+  </section>
+  <section class="row part">
+    <h2>How it&rsquo;s built</h2>
+    <div><p>Python and Next.js, with 13 fixed checks and 61 automated tests. The checks are plain rules, so no AI decides what counts as a problem. I used Claude Code to help write it.</p></div>
+  </section>
+  <figure class="frame"><img src="winners.jpg" width="1600" height="800" alt="The Track 2 and Track 3 winners at K-Dub Hacks" loading=lazy style="background-image:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAKABQDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDMfUrlHlSJyqhuCMZPFTSanKI0USyJIeWJO4AY6ce9Z7AE8gUN9w05ScndjWhbW+umGfMdueoNFVISdn4mipA//9k=);"></figure>
+  <section class="row part">
+    <h2>How it did</h2>
+    <div><p>Second of nine teams in that track, November 2026.</p></div>
+  </section>
+  <section class="row part">
+    <h2>Next</h2>
+    <div><p><a class="more" href="robotics.html">Match day with Royal Robotics</a></p></div>
+  </section>
+</main>
+<footer class="row contact">
+  <img class="face" src="me.jpg" width="720" height="900" alt="Zayan in a black suit and tie" loading=lazy style="background-image:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAZABQDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwCe9uPslo8wTey4AX1J4rPsdSvHuoY7qJdk3QqMEVoXM0MUJE8ioG4Ge5oiDwZF1GIcHAJwBk9MH0qW2mWkmmTkUU40VRBwzSNIxMjFmPUk5JrWmvFurNw+C5tUDHuWR8fqKxR96po/uN9DQA9byeJdsc8iqOwY4oqsetFAH//Z);">
+  <div>
+    <h2>I'm looking for a summer 2027 co-op</h2>
+    <p style="margin-top:1rem">May to August, in software, product or analysis. I still have a lot to learn, and I'd like to learn it on a real team.</p>
+    <ul class="links"><li><a href="mailto:zgillani@uwaterloo.ca">zgillani@uwaterloo.ca</a></li><li><a href="https://www.linkedin.com/in/zayan-gillani-6856b0386/">LinkedIn</a></li><li><a href="https://github.com/zayan-cloud">GitHub</a></li><li><a href="resume.pdf">Resume</a></li></ul>
+  </div>
+</footer>
+</body>
+</html>
